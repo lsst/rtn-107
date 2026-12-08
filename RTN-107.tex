@@ -1,79 +1,75 @@
-\documentclass[OPS,lsstdraft,authoryear,toc]{lsstdoc}
-\input{meta}
+\documentclass[twocolumn]{aastex701}
+% \documentclass[OPS,lsstdraft,authoryear,toc]{lsstdoc}
+% \input{meta}
 
 % Package imports go here.
+\usepackage{amsmath}
+\usepackage{float}
+\makeatletter
+\makeatother
+\usepackage{algorithm}
+\usepackage{algpseudocode}
 
 % Local commands go here.
-
+\newcommand{\docRef}{RTN-107}
+\newcommand{\docUpstreamLocation}{\url{https://github.com/lsst/rtn-107}}
+\newcommand{\todo}[1]{\textcolor{red}{\textbf{TODO:} #1}}
 %If you want glossaries
 %\input{aglossary.tex}
 %\makeglossaries
 
-\title{The Rubin Observatory Target-of-Opportunity Mock Data Challenge}
 
 % This can write metadata into the PDF.
 % Update keywords and author information as necessary.
+
+
+% \setDocRef{RTN-107}
+% \setDocUpstreamLocation{\url{https://github.com/lsst/rtn-107}}
+
+% \date{\vcsDate}
+
+% Optional: name of the document's curator
+% \setDocCurator{The Curator of this Document}
+
+% Change history defined here.
+% Order: oldest first.
+% Fields: VERSION, DATE, DESCRIPTION, OWNER NAME.
+% See LPM-51 for version number policy.
+% \setDocChangeRecord{%
+%   \addtohist{2}{\today}{UNRELEASED.}{MacBride}
+%   \addtohist{1}{2025-09-18}{Introduction + Abstract.}{MacBride}
+% }
+
+
+\begin{document}
+
+\input{authors}
+
+\date{\today}
+\title{The Rubin Observatory Target-of-Opportunity Mock Data Challenge}
+% \doi{}
+
 \hypersetup{
     pdftitle={The Rubin Observatory Target-of-Opportunity Mock Data Challenge},
     pdfauthor={Sean Patrick MacBride},
     pdfkeywords={}
 }
 
+
 % Optional subtitle
 % \setDocSubtitle{A subtitle}
 
-\input{authors}
-
-\setDocRef{RTN-107}
-\setDocUpstreamLocation{\url{https://github.com/lsst/rtn-107}}
-\setDocDOI{10.71929/rubin/3010871}
-
-\date{\vcsDate}
-
-% Optional: name of the document's curator
-% \setDocCurator{The Curator of this Document}
-
-\setDocAbstract{%
-We describe the activities of the Target-of-Opportunity mock data challenge, taking place from Sep 22 2025 - Oct 18 2025. We center this activity in four questions that are critical for maximizing the scientific output of the ToO system:
-\begin{itemize}
-    \item How quickly can Rubin Observatory start observing after a ToO alert is received?
-    \item How efficient is Rubin Observatory at recovering the host of a ToO event?
-    \item How accurate are the observing strategies that the community has created for the ToO program?
-    \item How can expert ToO scientists interact effectively with the ToO system, where many processes are fully automated?
-\end{itemize}
-In this challenge, and the report summarized herein, we aim to answer the aforementioned questions to better the Rubin ToO program.
-}
-
-% Change history defined here.
-% Order: oldest first.
-% Fields: VERSION, DATE, DESCRIPTION, OWNER NAME.
-% See LPM-51 for version number policy.
-\setDocChangeRecord{%
-  \addtohist{1}{2025-09-18}{Introduction + Abstract.}{MacBride}
-  \addtohist{2}{2025-12-29}{Add DOI}{T.\ Jenness}
-}
-
-
-
-\begin{document}
+\input{sections/abstract}
 
 % Create the title page.
-\maketitle
+% \maketitle
 % Frequently for a technote we do not want a title page  uncomment this to remove the title page and changelog.
 % use \mkshorttitle to remove the extra pages
 
 % ADD CONTENT HERE
 % You can also use the \input command to include several content files.
 
-\input{introduction}
-\input{organization}
-\input{activity}
-\input{latency}
-\input{efficiency}
-\input{stratgen}
-\input{human}
-\input{conclusion}
-\appendix
+\input{body}
 
 \section{Acknowledgements}
 
@@ -82,18 +78,44 @@ Additional Rubin Observatory funding comes from private donations, grants to uni
 
 % Include all the relevant bib files.
 % https://lsst-texmf.lsst.io/lsstdoc.html#bibliographies
-\section{References} \label{sec:bib}
-\renewcommand{\refname}{} % Suppress default Bibliography section
-\bibliography{local,lsst,lsst-dm,refs_ads,refs,books}
+% \section{References} \label{sec:bib}
+% \renewcommand{\refname}{} % Suppress default Bibliography section
+% \bibliography{local,lsst,lsst-dm,refs_ads,refs,books}
 
 % Make sure lsst-texmf/bin/generateAcronyms.py is in your path
-\section{Acronyms} \label{sec:acronyms}
-\input{acronyms.tex}
+% \section{Acronyms} \label{sec:acronyms}
+% \input{acronyms.tex}
 % If you want glossary uncomment below -- comment out the two lines above
 %\printglossaries
 
 
+\vspace{5mm}
+% \facilities{Rubin:Simonyi, Rubin:1.2m}
 
+%% Similar to \facility{}, there is the optional \software command to allow
+%% authors a place to specify which programs were used during the creation of
+%% the manuscript. Authors should list each code and include either a
+%% citation or url to the code inside ()s when available.
+\software{LSST Science Pipelines \citep{PSTN-019}}
+
+%% Appendix material should be preceded with a single \appendix command.
+%% There should be a \section command for each appendix. Mark appendix
+%% subsections with the same markup you use in the main body of the paper.
+
+%% Each Appendix (indicated with \section) will be lettered A, B, C, etc.
+%% The equation counter will reset when it encounters the \appendix
+%% command and will number appendix equations (A1), (A2), etc. The
+%% Figure and Table counter will not reset.
+
+%% \appendix
+
+
+% Include all the relevant bib files so that references can be found from
+% lsst-texmf.
+% https://lsst-texmf.lsst.io/lsstdoc.html#bibliographies
+\bibliographystyle{aasjournalv7}
+\bibliography{local,lsst,lsst-dm,refs_ads,refs,books}
 
 
 \end{document}
+
